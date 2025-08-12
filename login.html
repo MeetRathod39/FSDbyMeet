@@ -1,0 +1,142 @@
+<html>
+    <head>
+        <style>
+            
+.login-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url(login.jpg); 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+
+.login-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); 
+    z-index: 1;
+}
+
+.login-form-container {
+    background: rgba(255, 255, 255, 0.9); 
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.login-form-container h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #333;
+}
+
+
+.input-box {
+    margin: 15px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background-color: #f5f5f5;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.input-box input:focus {
+    border-color: #ff6a00;
+    outline: none;
+    background-color: #fff;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff6a00;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #ff5500;
+}
+
+p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+p a {
+    color: #ff6a00;
+    text-decoration: none;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+    .login-form-container {
+        padding: 30px;
+        max-width: 90%;
+    }
+}
+
+    </style>
+            <script>
+                function validateUser(event) {
+                    event.preventDefault();
+    
+                    const validName = 'Meet';
+                    const validPassword = '123Meet';
+    
+                    const user = document.getElementById('uname').value;
+                    const password = document.getElementById('pass').value;
+    
+                    if (user === validName && password === validPassword) {
+                        window.location.href = 'index.html'; 
+                    } else {
+                        alert('Invalid credentials! Please check your username and password.');
+                    }
+                }
+            </script>
+        <body>
+            <section class="signup-section" id="signup">
+                <div class="signup-form-container">
+                    <form onsubmit="validateUser(event)">
+                        <h2>Login Now</h2>
+                        <div class="input-box">
+                            <input type="text" id="uname" name="name" placeholder="Enter your Full Name" required>
+                        </div>
+                        <div class="input-box">
+                            <input type="password" id="pass" name="password" placeholder="Create a Password" required>
+                        </div>
+                        <input type="submit" value="Login Now" class="btn">
+                        <p>Already have an account? <a href="signup.html">Login</a></p>
+                    </form>
+                </div>
+            </section>
+        </body>
+
+</html>

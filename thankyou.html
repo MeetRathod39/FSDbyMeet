@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Your Order Confirmation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .order-details {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .order-details p {
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .order-details span {
+            font-weight: bold;
+        }
+
+        .order-number {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            color: #28a745;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+.btn {
+    display: inline-block;
+    background-color: #007bff; 
+    color: white;
+    font-size: 1.2em;
+    padding: 15px 30px; 
+    border-radius: 50px; 
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+.btn:hover {
+    background-color: #0056b3; 
+    transform: translateY(-2px); 
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); 
+}
+
+.btn:active {
+    background-color: #004085; 
+    transform: translateY(0); 
+}
+
+.btn:focus {
+    outline: none; 
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Thank You for Your Purchase!</h1>
+
+        <div class="order-details">
+            <p><span>Name:</span> <span id="user-name"></span></p>
+            <p><span>Shoe Name:</span> <span id="shoe-name"></span></p>
+            <p><span>Size:</span> <span id="shoe-size"></span></p>
+            <p><span>Color:</span> <span id="shoe-color"></span></p>
+            <p><span>Billing Address:</span> <span id="user-address"></span></p>
+        </div>
+
+        <div class="order-number">
+            <p>Your Order Number: <span id="order-number"></span></p>
+        </div>
+
+        <div class="footer">
+            <p>Need help? <a href="#">Contact Support</a></p>
+        </div>
+    </div>
+    <a href="index.html" class="btn btn-primary">Back to Home</a>
+    <script>
+const userName = localStorage.getItem('userName');
+const shoeDetails = JSON.parse(localStorage.getItem('selectedShoe'));
+const shoeColor = localStorage.getItem('shoeColor');
+const shoeSize = localStorage.getItem('shoeSize');
+const userAddress = localStorage.getItem('userAddress');
+
+
+function generateOrderNumber() {
+    return Math.floor(Math.random() * 1000000000) + 1000000;
+}
+
+
+document.getElementById('user-name').innerText = userName || 'Guest';
+document.getElementById('shoe-name').innerText = shoeDetails ? shoeDetails.id : 'Unknown Shoe';
+document.getElementById('shoe-size').innerText = shoeSize || 'Not selected';
+document.getElementById('shoe-color').innerText = shoeColor || 'Not selected';
+document.getElementById('user-address').innerText = userAddress || 'Not provided';
+
+
+document.getElementById('order-number').innerText = generateOrderNumber();
+
+    </script>
+
+</body>
+</html>

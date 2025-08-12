@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Billing - Complete Your Purchase</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            padding: 20px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Title */
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* Shoe details */
+        #shoe-details {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #shoe-details img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        #shoe-name {
+            font-size: 1.5em;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        #shoe-price {
+            font-size: 1.2em;
+            color: #28a745;
+            margin-top: 5px;
+        }
+
+        /* Form Section */
+        form {
+            display: grid;
+            grid-gap: 15px;
+            margin-top: 20px;
+        }
+
+        label {
+            font-size: 1em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 5px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #fff;
+            font-size: 1.2em;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .color-options, .size-options {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .color-option, .size-option {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .color-option.selected, .size-option.selected {
+            border: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Complete Your Purchase</h1>
+
+        <div id="shoe-details">
+            <img id="shoe-image" src="" alt="Selected Shoe">
+            <h2 id="shoe-name"></h2>
+            <p id="shoe-price"></p>
+        </div>
+
+        <form id="billing-form">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+            <p>Select Color:</p>
+            <div class="color-options">
+                <div class="color-option" style="background-color: black;" onclick="selectColor('black', this)"></div>
+                <div class="color-option" style="background-color: white;" onclick="selectColor('white', this)"></div>
+                <div class="color-option" style="background-color: red;" onclick="selectColor('red', this)"></div>
+            </div>
+            <p>Select Size:</p>
+            <div class="size-options">
+                <div class="size-option" onclick="selectSize(7, this)">7</div>
+                <div class="size-option" onclick="selectSize(8, this)">8</div>
+                <div class="size-option" onclick="selectSize(9, this)">9</div>
+                <div class="size-option" onclick="selectSize(10, this)">10</div>
+            </div>
+
+            <label for="card-name">Cardholder Name</label>
+            <input type="text" id="card-name" placeholder="Enter your name" required>
+
+            <label for="card-number">Card Number</label>
+            <input type="text" id="card-number" placeholder="Enter your card number" required>
+
+            <label for="expiry-date">Expiry Date</label>
+            <input type="text" id="expiry-date" placeholder="MM/YY" required>
+
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" placeholder="Enter CVV" required>
+
+            <label for="address">Billing Address</label>
+            <textarea id="address" placeholder="Enter your address" required></textarea>
+
+            <button type="submit">Complete Payment</button>
+        </form>
+
+        <div class="footer">
+            <p>Need help? <a href="#">Contact Support</a></p>
+        </div>
+    </div>
+
+    <script>
+        const selectedShoe = JSON.parse(localStorage.getItem('selectedShoe'));
+
+                let selectedColor = '';
+                let selectedSize = '';
+
+                function selectColor(color, element) {
+            selectedColor = color;
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        function selectSize(size, element) {
+            selectedSize = size;
+            document.querySelectorAll('.size-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        if (selectedShoe) {
+            document.getElementById('shoe-image').src = selectedShoe.image + '.png';
+            document.getElementById('shoe-name').innerText = selectedShoe.id; 
+            document.getElementById('shoe-price').innerText = "rs" + selectedShoe.price;
+        } else {
+            window.location.href = 'index.html';
+        }
+
+        document.getElementById('billing-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const userName = document.getElementById('card-name').value;
+    const userAddress = document.getElementById('address').value;
+
+    localStorage.setItem('userName', userName);
+    localStorage.setItem('userAddress', userAddress);
+    localStorage.setItem('shoeColor', selectedColor);
+    localStorage.setItem('shoeSize', selectedSize);
+
+    alert('Payment complete! Thank you for your purchase Dear');
+    window.location.href = 'thankyou.html';
+});
+
+    </script>
+
+</body>
+</html>
